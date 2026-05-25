@@ -1,0 +1,36 @@
+@use "../helpers" as *;
+
+.feedback-form {
+  display: grid;
+  row-gap: fluid(50, 20);
+  column-gap: rem(50);
+  @include mobile-above {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  // .feedback-form__cell
+  &__cell {
+    // .feedback-form__cell--wide
+    &--wide {
+      grid-column: -1 / 1;
+    }
+  }
+  // .feedback-form__actions
+  &__actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    column-gap: rem(16);
+    @include mobile-s {
+      flex-direction: column;
+      row-gap: rem(20);
+      align-items: stretch;
+    }
+  }
+  // .feedback-form__submit-button
+  &__submit-button {
+    min-inline-size: rem(137);
+    @include laptop {
+      min-inline-size: rem(103);
+    }
+  }
+}

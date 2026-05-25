@@ -1,0 +1,12 @@
+@use "../helpers" as *;
+
+.tile {
+  padding-block: fluid(40, 24);
+  padding-inline: fluid(40, 24);
+  background-color: var(--colorDark10);
+  border: var(--border);
+  border-radius: rem(12);
+  @include laptop {
+    border-radius: rem(10);
+  }
+}

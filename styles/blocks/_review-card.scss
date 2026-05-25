@@ -1,0 +1,34 @@
+@use "../helpers" as *;
+
+.review-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  row-gap: rem(60);
+  max-inline-size: rem(500);
+  margin-inline: auto;
+  @include laptop {
+    row-gap: rem(50);
+  }
+  // .review-card__author
+  &__author {
+    --imageSize: #{rem(60)};
+    @include laptop {
+      --imageSize: #{rem(50)};
+    }
+  }
+  // .review-card__body
+  &__body {
+    position: relative;
+    padding-block-start: fluid(50, 30);
+    padding-block-end: fluid(30, 20);
+    padding-inline: fluid(30, 20);
+    color: var(--primary);
+    text-align: center;
+  }
+  // .review-card__rating-view
+  &__rating-view {
+    @include abs-center;
+    inset-block-start: 0;
+  }
+}

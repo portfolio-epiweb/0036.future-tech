@@ -1,0 +1,8 @@
+@use "../helpers" as *;
+
+.contacts {
+  // .contacts__header
+  &__header {
+    border-block-end: var(--border);
+  }
+}

@@ -1,0 +1,81 @@
+@use "../helpers" as *;
+
+.about {
+  padding-block: fluid(120, 40);
+  background-color: var(--colorDark10);
+  // .about__inner
+  &__inner {
+    display: grid;
+    row-gap: fluid(100, 40);
+  }
+  // .about__header
+  &__header {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-areas: "icon info" "icon description";
+    column-gap: fluid(80, 20);
+    row-gap: rem(30);
+    align-items: center;
+    @include laptop {
+      row-gap: rem(20);
+    }
+    @include mobile {
+      row-gap: rem(4);
+      grid-template-areas: "icon subtitle" "title title" "description description";
+    }
+  }
+  // .about__info
+  &__info {
+    display: grid;
+    row-gap: rem(16);
+    @include laptop {
+      row-gap: rem(10);
+    }
+    @include mobile {
+      display: contents;
+    }
+  }
+  // .about__icon
+  &__icon {
+    grid-area: icon;
+    inline-size: fluid(150, 60);
+  }
+  // .about__subtitle
+  &__subtitle {
+    justify-self: start;
+    @include mobile {
+      grid-area: subtitle;
+    }
+  }
+  // .about__title
+  &__title {
+    @include mobile {
+      grid-area: title;
+      margin-block-start: rem(20);
+    }
+  }
+  // .about__discription
+  &__discription {
+    @include mobile {
+      grid-area: description;
+    }
+  }
+  // .about__list
+  &__list {
+    display: grid;
+    gap: rem(20);
+    padding-inline: rem(20);
+    padding-block: rem(20);
+    background-color: var(--colorDark);
+    border-radius: rem(12);
+    @include laptop {
+      gap: rem(10);
+      padding-inline: rem(10);
+      padding-block: rem(10);
+      border-radius: rem(10);
+    }
+    @include mobile-above {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+}

@@ -1,0 +1,42 @@
+@use '../helpers' as *;
+
+.summery {
+	&--2-cols {
+		.summery__list {
+			display: grid;
+			grid-template-columns: repeat(2, 1fr);
+			row-gap: rem(30);
+			column-gap: rem(20);
+			@include laptop {
+				row-gap: rem(20);
+			}
+		}
+		.summery__item {
+			&--wide {
+				row-gap: fluid(16, 10);
+				grid-column: -1 / 1;
+				margin-block-start: rem(20);
+			}
+		}
+	}
+	// .summery__list
+	&__list {
+		display: flex;
+		column-gap: fluid(50, 20);
+	}
+	// .summery__item
+	&__item {
+		display: grid;
+		row-gap: rem(4);
+		@include laptop {
+			row-gap: rem(2);
+		}
+	}
+	// .summery__key
+	&__key {
+	}
+	// .summery__value
+	&__value {
+		color: var(--primary);
+	}
+}

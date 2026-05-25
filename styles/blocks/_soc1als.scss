@@ -1,0 +1,54 @@
+@use "../helpers" as *;
+
+.soc1als {
+  // .soc1als--3-cols
+  &--3-cols {
+    inline-size: 100%;
+    max-inline-size: rem(308);
+    .soc1als__list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      row-gap: rem(10);
+      @include laptop {
+        column-gap: rem(10);
+      }
+    }
+    .soc1als__link {
+      @include flex-center;
+      inline-size: 100%;
+      block-size: rem(60);
+      background-color: var(--colorDark10);
+      border: var(--border);
+      border-radius: rem(6);
+      @include hover {
+        border-color: var(--color-accent);
+      }
+      @include laptop {
+        block-size: rem(48);
+      }
+    }
+  }
+  // .soc1als__list
+  &__list {
+    display: flex;
+    column-gap: rem(20);
+    @include laptop {
+      column-gap: rem(14);
+    }
+  }
+
+  // .soc1als__item
+  &__item {
+    display: flex;
+  }
+
+  // .soc1als__link
+  &__link {
+    --size: #{rem(24)};
+    @include square(var(--size));
+    color: var(--primary);
+    @include laptop {
+      --size: #{rem(20)};
+    }
+  }
+}

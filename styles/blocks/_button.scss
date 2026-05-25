@@ -1,0 +1,37 @@
+@use "../helpers" as *;
+
+.button {
+  display: inline-flex;
+  justify-content: center;
+  padding-block: rem(18);
+  padding-inline: rem(24);
+  font-size: rem(18);
+  color: var(--colorGray60);
+  white-space: nowrap;
+  background-color: var(--colorDark);
+  border: var(--border);
+  border-radius: rem(12);
+  @include laptop {
+    padding-block: rem(14);
+    padding-inline: rem(20);
+    font-size: rem(14);
+    border-radius: rem(8);
+  }
+  @include hover {
+    color: var(--color-accent);
+    background-color: var(--colorDark10);
+    border: rem(1) solid var(--color-accent);
+  }
+  // .button--accent
+  &--accent {
+    color: var(--colorDark);
+    font-weight: 500;
+    background-color: var(--color-accent);
+    border: rem(1) solid var(--color-accent);
+    border-radius: rem(8);
+  }
+  // .button--dark-gray
+  &--dark-gray {
+    background-color: var(--colorDark10);
+  }
+}

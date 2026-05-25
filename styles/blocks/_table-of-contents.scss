@@ -1,0 +1,25 @@
+@use "../helpers" as *;
+
+.table-of-contents {
+  padding-block: rem(20);
+  padding-inline: rem(20);
+  color: var(--primary);
+  background-color: var(--colorDark10);
+  border-radius: rem(12);
+  @include laptop {
+    border-radius: rem(10);
+  }
+  // .table-of-contents__list
+  &__list {
+    display: grid;
+    row-gap: rem(20);
+    @include laptop {
+      row-gap: rem(16);
+    }
+  }
+  // .table-of-contents__item
+  &__item {
+    list-style-type: disc;
+    margin-inline-start: 1.5em;
+  }
+}

@@ -1,0 +1,58 @@
+@use "../helpers" as *;
+
+.blog-actions {
+  // .blog-actions__list
+  &__list {
+    display: flex;
+    column-gap: rem(10);
+    @include laptop {
+      column-gap: rem(8);
+    }
+  }
+  // .blog-actions__button
+  &__button {
+    display: inline-flex;
+    align-items: center;
+    column-gap: rem(4);
+    padding-block: rem(8);
+    padding-inline: rem(16);
+    font-size: rem(18);
+    font-family: var(--font-family-accent);
+    color: var(--colorGray60);
+    background-color: var(--colorDark10);
+    border: var(--border);
+    border-radius: rem(100);
+    @include hover {
+      color: var(--color-accent);
+      border-color: var(--color-accent);
+    }
+    @include laptop {
+      font-size: rem(14);
+      column-gap: rem(2);
+      padding-block: rem(6);
+      padding-inline: rem(12);
+    }
+    &.is-active {
+      svg * {
+        fill: var(--colorRed);
+        stroke: var(--colorRed);
+      }
+    }
+  }
+  // .blog-actions__icon-wrapper
+  &__icon-wrapper {
+    --size: #{rem(24)};
+    @include square(var(--size));
+    display: flex;
+    svg {
+      inline-size: 100%;
+      block-size: 100%;
+      * {
+        fill: transparent;
+      }
+    }
+    @include laptop {
+      --size: #{rem(20)};
+    }
+  }
+}

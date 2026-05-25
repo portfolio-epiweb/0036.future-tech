@@ -1,0 +1,184 @@
+@use "../helpers" as *;
+
+.card {
+  @include tablet-above {
+    display: grid;
+    grid-template-columns: 37.5% auto;
+  }
+  // .card__preview
+  &__preview {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    row-gap: fluid(60, 20);
+    padding-block: rem(80);
+    padding-inline-start: 0;
+    padding-inline-end: rem(80);
+    @include laptop {
+      padding-block: rem(60);
+      padding-inline-end: rem(60);
+    }
+    @include tablet-above {
+      border-inline-end: var(--border);
+    }
+    @include tablet {
+      padding-inline-end: 0;
+      padding-block: rem(50);
+      border-block-end: var(--border);
+    }
+  }
+  // .card__preview-main
+  &__preview-main {
+    display: grid;
+    row-gap: fluid(50, 24);
+    @include tablet {
+      justify-content: start;
+    }
+  }
+  // .card__preview-icon
+  &__preview-icon {
+    inline-size: fluid(80, 50);
+  }
+  // .card__preview-info
+  &__preview-info {
+    display: grid;
+    row-gap: fluid(16, 6);
+    &:has(.card__rating-view) {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      column-gap: rem(16);
+    }
+  }
+
+  // .card__body
+  &__body {
+    padding-block: rem(80);
+    padding-inline-end: 0;
+    padding-inline-start: rem(80);
+    @include laptop {
+      padding-block: rem(60);
+      padding-inline-start: rem(60);
+    }
+    @include tablet {
+      padding-block: rem(30);
+      padding-inline: rem(16);
+    }
+    @include mobile-s {
+      padding-inline: 0;
+    }
+  }
+  // .card__grid
+  &__grid {
+    display: grid;
+    // .card__grid--2-cols
+    &--2-cols {
+      grid-template-columns: repeat(2, 1fr);
+      gap: fluid(30, 10);
+      @include mobile {
+        grid-template-columns: 1fr;
+      }
+    }
+    // .card__grid--3-cols
+    &--3-cols {
+      row-gap: fluid(50, 20);
+      column-gap: rem(20);
+      @include laptop {
+        column-gap: rem(16);
+      }
+      @include mobile-above {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    // .card__grid--3-cols-alt
+    &--3-cols-alt {
+      grid-template-columns: repeat(3, 1fr);
+      row-gap: fluid(50, 20);
+      column-gap: rem(20);
+      @include laptop {
+        column-gap: rem(16);
+      }
+      @include mobile {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    // .card__grid--2-cols-alt
+    &--2-cols-alt {
+      row-gap: rem(30);
+      column-gap: rem(20);
+      @include laptop {
+        row-gap: rem(24);
+        column-gap: rem(16);
+      }
+      @include tablet-above {
+        grid-template-columns: auto 1fr;
+      }
+    }
+  }
+  // .card__cell
+  &__cell {
+    display: flex;
+    flex-direction: column;
+    justify-content: start;
+    row-gap: fluid(20, 4);
+    &:has(> *:only-child) {
+      justify-content: center;
+    }
+    &:has(.card__cell-link) {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      grid-template-areas: "other link" "other link";
+      column-gap: rem(20);
+      row-gap: fluid(14, 10);
+      align-items: center;
+    }
+    &:not(.tile) {
+      @include mobile-s {
+        grid-template: initial;
+        .card__cell-link {
+          grid-area: initial;
+        }
+      }
+    }
+    &.tile {
+      padding-block: fluid(40, 20);
+      padding-inline: fluid(40, 20);
+    }
+    // .card__cell--wide
+    &--wide {
+      grid-column: -1 / 1;
+    }
+    // .card__cell--wide-on-mobile-s
+    &--wide-on-mobile-s {
+      @include mobile {
+        grid-column: -1 / 1;
+      }
+    }
+  }
+  // .card__cell-image
+  &__cell-image {
+    inline-size: 100%;
+    block-size: fluid(332, 169);
+    object-fit: cover;
+    border-radius: rem(12);
+    @include laptop {
+      border-radius: rem(10);
+    }
+  }
+
+  // .card__cell-description
+  &__cell-description {
+    @include mobile-s {
+      font-size: rem(14);
+    }
+  }
+  // .card__cell-subtitle
+  &__cell-subtitle {
+    font: inherit;
+    color: inherit;
+  }
+  // .card__cell-link
+  &__cell-link {
+    grid-area: link;
+  }
+}

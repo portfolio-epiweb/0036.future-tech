@@ -1,0 +1,117 @@
+@use "../helpers" as *;
+
+.blog-details {
+  // .blog-details__banner
+  &__banner {
+    display: flex;
+    align-items: end;
+    min-block-size: fluid(598, 281);
+    padding-block: fluid(65, 17);
+    text-align: center;
+    background:
+      linear-gradient(
+        180deg,
+        rgba(20, 20, 20, 0) 0%,
+        rgba(20, 20, 20, 0.88) 75.52%,
+        var(--colorDark) 100%
+      ),
+      var(--bgImg) center/cover no-repeat;
+  }
+  // .blog-details__title
+  &__title {
+    @include fluid-text(64, 28);
+    font-family: var(--font-family-primary);
+    font-weight: 600;
+  }
+  // .blog-details__body
+  &__body {
+    border-block: var(--border);
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      &:not(:first-child) {
+        margin-block-start: 1.5em;
+      }
+      &:not(:last-child) {
+        margin-block-end: 1em;
+      }
+    }
+  }
+  // .blog-details__body-inner
+  &__body-inner {
+    display: grid;
+    grid-template-columns: 1fr rem(520);
+    @include tablet {
+      display: flex;
+      flex-direction: column-reverse;
+    }
+  }
+  // .blog-details__content
+  &__content {
+    @include tablet-above {
+      border-inline-end: var(--border);
+    }
+  }
+  // .blog-details__intro
+  &__intro {
+    padding-block: fluid(80, 40);
+    padding-inline: rem(80);
+    @include laptop {
+      padding-inline: rem(60);
+    }
+    @include tablet-above {
+      border-block-end: var(--border);
+    }
+    @include tablet {
+      padding-inline: 0;
+      @include full-vw-centered-line(bottom);
+    }
+  }
+  // .blog-details__main
+  &__main {
+    --initialMaxHeight: #{rem(741)};
+    @include laptop {
+      --initialMaxHeight: #{rem(692)};
+    }
+    @include mobile {
+      --initialMaxHeight: #{rem(692)};
+    }
+    padding-block: fluid(80, 40);
+    padding-inline: rem(80);
+    @include laptop {
+      padding-inline: rem(60);
+    }
+    @include tablet {
+      padding-inline: 0;
+    }
+  }
+  // .blog-details__actions
+  &__actions {
+    padding-block: fluid(50, 20);
+    padding-inline: rem(80);
+    @include laptop {
+      padding-inline: rem(60);
+    }
+    @include tablet-above {
+      border-block-end: var(--border);
+    }
+    @include tablet {
+      padding-inline: 0;
+      @include full-vw-centered-line(bottom);
+    }
+  }
+  // .blog-details__summery
+  &__summery {
+    padding-block: fluid(80, 40);
+    padding-inline-start: rem(80);
+    @include laptop {
+      padding-inline-start: rem(60);
+    }
+    @include tablet {
+      padding-inline: 0;
+      @include full-vw-centered-line(bottom);
+    }
+  }
+}

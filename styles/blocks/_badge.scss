@@ -1,0 +1,18 @@
+@use "../helpers" as *;
+
+.badge {
+  display: inline-flex;
+  padding-block: fluid(4, 2);
+  padding-inline: fluid(10, 8);
+  font-size: rem(16);
+  color: var(--primary);
+  background:
+    linear-gradient(var(--colorDark10), var(--colorDark10)) padding-box,
+    var(--gradient) border-box;
+  border: rem(1) solid transparent;
+  border-radius: rem(6);
+  @include laptop {
+    font-size: rem(14);
+    border-radius: rem(4);
+  }
+}

@@ -1,0 +1,64 @@
+@use "../helpers" as *;
+
+.field {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  row-gap: rem(16);
+  font-size: rem(18);
+  font-weight: 500;
+  color: var(--primary);
+  @include laptop {
+    row-gap: rem(12);
+    font-size: rem(16);
+  }
+  // .field__required-star
+  &__required-star {
+    color: var(--colorRed);
+  }
+  // .field__control
+  &__control {
+    inline-size: 100%;
+    block-size: rem(67);
+    padding-inline: rem(20);
+    color: var(--primary);
+    background-color: var(--colorDark10);
+    border: var(--border);
+    border-radius: rem(8);
+    @include hover {
+      border-color: var(--color-accent);
+      box-shadow: var(--shadow);
+    }
+    @include laptop {
+      block-size: rem(53);
+      padding-inline: rem(16);
+      border-radius: rem(6);
+    }
+    &::placeholder {
+      color: var(--colorDark40);
+    }
+    &:user-invalid {
+      border-color: var(--colorRed);
+    }
+  }
+  // .field__body
+  &__body {
+    display: flex;
+    column-gap: rem(16);
+    inline-size: 100%;
+    @include laptop {
+      column-gap: rem(12);
+    }
+  }
+  textarea.field__control {
+    resize: vertical;
+    min-block-size: rem(163);
+    padding-block: rem(20);
+    @include laptop {
+      padding-block: rem(16);
+    }
+    @include mobile {
+      min-block-size: rem(127);
+    }
+  }
+}

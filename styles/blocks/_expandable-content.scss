@@ -1,0 +1,36 @@
+@use "../helpers" as *;
+
+.expandable-content {
+  --initialMaxHeight: #{rem(500)};
+  position: relative;
+  overflow-y: hidden;
+  &.is-expanded {
+    &::before,
+    .expandable-content__button {
+      @include hide;
+    }
+  }
+  &:not(.is-expanded) {
+    max-block-size: var(--initialMaxHeight);
+  }
+  &::before {
+    content: "";
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline-start: 0;
+    inline-size: 100%;
+    block-size: 30%;
+    background-image: linear-gradient(
+      180deg,
+      rgba(20, 20, 20, 0) 0%,
+      var(--colorDark) 77.38%
+    );
+    pointer-events: none;
+    transition-duration: var(--transition-duration);
+  }
+  // .expandable-content__button
+  &__button {
+    @include abs-x;
+    inset-block-end: rem(68);
+  }
+}

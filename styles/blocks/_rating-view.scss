@@ -1,0 +1,28 @@
+@use "../helpers" as *;
+
+.rating-view {
+  display: inline-flex;
+  column-gap: rem(7);
+  padding-block: rem(10);
+  padding-inline: rem(16);
+  background-color: var(--colorDark);
+  border: var(--border);
+  border-radius: rem(100);
+  @include laptop {
+    column-gap: rem(4);
+    padding-block: rem(8);
+    padding-inline: rem(12);
+  }
+  // .rating-view__star
+  &__star {
+    --size: #{rem(24)};
+    @include square(var(--size));
+    background: url("../../images/icons/star-gray.svg") center/contain no-repeat;
+    &.is-active {
+      background-image: url("../../images/icons/star-yellow.svg");
+    }
+    @include laptop {
+      --size: #{rem(20)};
+    }
+  }
+}

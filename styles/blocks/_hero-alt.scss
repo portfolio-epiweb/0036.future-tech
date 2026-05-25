@@ -1,0 +1,36 @@
+@use "../helpers" as *;
+
+.hero-alt {
+  // .hero-alt__header
+  &__header {
+    padding-block-start: fluid(130, 40);
+    padding-block-end: fluid(150, 40);
+    border-block-end: var(--border);
+  }
+  // .hero-alt__header-inner
+  &__header-inner {
+    display: grid;
+    align-items: center;
+    row-gap: rem(20);
+    column-gap: rem(80);
+    @include laptop {
+      column-gap: rem(60);
+    }
+    @include mobile-above {
+      grid-template-columns: auto 1fr;
+    }
+    @include mobile {
+      row-gap: rem(14);
+    }
+  }
+  // .hero-alt__title
+  &__title {
+    grid-column: -1 / 1;
+  }
+  // .hero-alt__title-hidden-part
+  &__title-hidden-part {
+    @include mobile-above {
+      @include visually-hidden;
+    }
+  }
+}

@@ -1,0 +1,69 @@
+@use "../helpers" as *;
+
+.metrics {
+  --columns: 3;
+  &--4-cols {
+    --columns: 4;
+    text-align: center;
+    @include tablet-above {
+      .metrics__item {
+        &:nth-child(4n) {
+          padding-inline-end: 0;
+        }
+      }
+    }
+    @include tablet {
+      --columns: 2;
+      padding-inline: 0;
+      .metrics__item {
+        border-block-end: var(--border);
+        &:nth-child(odd) {
+          padding-inline-start: var(--container-padding-x);
+        }
+        &:nth-child(even) {
+          padding-inline-end: var(--container-padding-x);
+          border-inline-end: none;
+        }
+      }
+    }
+  }
+  // .metrics__list
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(var(--columns), 1fr);
+  }
+  // .metrics__item
+  &__item {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: start;
+    row-gap: rem(10);
+    padding-block: rem(50);
+    padding-inline: rem(50);
+    @include laptop {
+      padding-block: rem(30);
+      padding-inline: rem(40);
+      row-gap: rem(2);
+    }
+    @include tablet {
+      row-gap: 0;
+      padding-block: rem(20);
+      padding-inline: rem(20);
+    }
+    &:first-child {
+      padding-inline-start: 0;
+    }
+    &:not(:last-child) {
+      border-inline-end: var(--border);
+    }
+  }
+  // .metrics__value
+  &__value {
+    font-weight: 600;
+  }
+
+  // .metrics__sing
+  &__sing {
+    color: var(--color-accent);
+  }
+}

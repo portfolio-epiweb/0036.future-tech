@@ -1,0 +1,69 @@
+@use "../helpers" as *;
+
+.video-player {
+  position: relative;
+  // .video-player__video
+  &__video {
+    inline-size: 100%;
+    block-size: fluid(412, 210);
+    object-fit: cover;
+    border-radius: rem(12);
+    // .video-player__video--small
+    &--small {
+      block-size: fluid(290, 208);
+    }
+    @include laptop {
+      border-radius: rem(10);
+    }
+  }
+  // .video-player__panel
+  &__panel {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    column-gap: rem(16);
+    padding-inline: rem(30);
+    padding-block-end: rem(30);
+    transition-duration: var(--transition-duration);
+    // .video-player__panel--center
+    &--center {
+      justify-content: center;
+      align-items: center;
+    }
+    &:not(.is-active) {
+      @include hide;
+    }
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(
+        180deg,
+        rgba(20, 20, 20, 0) 44.27%,
+        var(--colorDark) 100%
+      );
+    }
+    * {
+      position: relative;
+      z-index: 1;
+    }
+  }
+  // .video-player__play-button
+  &__play-button {
+    --size: #{rem(70)};
+    @include flex-center;
+    @include square(var(--size));
+    padding: 0;
+    color: var(--primary);
+    background-color: transparent;
+    border: none;
+    @include hover {
+      color: var(--color-accent);
+    }
+    @include laptop {
+      --size: #{rem(50)};
+    }
+  }
+}
